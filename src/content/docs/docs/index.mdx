@@ -10,8 +10,12 @@ Kivo is a self-hosted media server for movies, TV shows, home videos and audiobo
 Kivo is pre-1.0. It works today, but expect rough edges, and expect the API and settings to change between releases until 1.0.
 
 <CardGrid>
-	<LinkCard title="Getting started" description="Install the server with Docker and finish setup in a browser." href="/docs/getting-started/" />
+	<LinkCard title="Getting started" description="Install the server on Windows or with Docker and finish setup in a browser." href="/docs/getting-started/" />
 	<LinkCard title="Apps" description="Where to get Kivo for each device." href="/docs/apps/" />
 	<LinkCard title="Remote access" description="Reach Kivo away from home through a reverse proxy." href="/docs/remote-access/" />
-	<LinkCard title="API reference" description="Every endpoint the server offers." href="/docs/api/" />
+	<LinkCard title="API reference" description="Explore endpoints, requests and responses." href="/docs/api/" />
 </CardGrid>
+
+## Which API version am I reading?
+
+The [API reference](/docs/api/) refreshes nightly from Kivo’s `main` branch and may include changes ahead of a release. The version beside **Kivo API** identifies the OpenAPI document. To check the exact API for your server, choose its [release tag](https://github.com/kivodev/kivo/tags) and open `server/internal/api/openapi.yaml`.

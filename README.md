@@ -38,4 +38,4 @@ starlight-openapi names each sidebar group after a spec tag. The script renames 
 
 ## TODO
 
-- Store links for the iPhone and iPad, Android TV and Samsung apps on `/docs/apps`.
+- Add store links to `/docs/apps` as listings go live.

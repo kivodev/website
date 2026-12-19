@@ -2,7 +2,7 @@
 layout: ../layouts/Prose.astro
 title: Privacy policy
 description: What the Kivo apps and server collect, where it's stored, and who can see it.
-updated: November 20, 2026
+updated: December 19, 2026
 ---
 
 Kivo is a self-hosted media server. You, or someone you trust, runs the server, and the Kivo apps connect only to that server. This policy covers the Kivo apps, the Kivo server software and this website, all made by Kivo Labs LLC ("we").
@@ -17,7 +17,9 @@ To change or delete your account or your watch history, ask the person who runs 
 
 ## What stays on your device
 
-The apps keep a few things on your device so they work: the server's address, a sign-in token, your settings, and any videos or audiobooks you download for offline playback. None of it is sent to us. Signing out or uninstalling the app removes it.
+The apps store the server’s address, a sign-in token and your settings on your device. Videos and audiobooks you download for offline playback also stay on the device. None of this information is sent to us.
+
+Signing out leaves downloads on the device. Only the account that downloaded them can play them. To free up space, you can remove downloads in **Settings → Downloads**.
 
 ## Permissions the apps ask for
 

@@ -17,9 +17,11 @@ const tvRow = posters(7, 0);
 const tabletGrid = posters(9, 3);
 
 const dockerRun = `docker run -d --name kivo \\
-  -p 8484:8484 \\
+  --network host \\
   -v /path/to/config:/config \\
-  -v /path/to/media:/media \\
+  -v /path/to/data:/data \\
+  -v /path/to/cache:/cache \\
+  -v /path/to/media:/media:ro \\
   ${docker.image}`;
 ---
 
@@ -96,42 +98,46 @@ const dockerRun = `docker run -d --name kivo \\
 		<section class="apps" aria-labelledby="apps-title">
 			<div class="center">
 				<h2 id="apps-title">Apps</h2>
-				<p class="lede">Watch progress is stored on your server, so you can stop in one app and resume in another.</p>
+				<p class="lede">Pick up where you left off on any device. <a href="/docs/apps/">Find your app</a></p>
 			</div>
 
 			<h3 class="group">Available now</h3>
 			<ul class="grid">
 				<li class="app">
+					<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8b9cff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M2 9h20"></path><path d="M5.5 6.5h.01M8 6.5h.01"></path></svg>
+					<div class="app-name">Web</div>
+				</li>
+				<li class="app">
 					<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8b9cff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2.5" width="12" height="17" rx="2"></rect><rect x="13" y="9" width="8" height="12.5" rx="1.6" fill="#1a1c23"></rect><path d="M16.2 19h1.6"></path></svg>
 					<div class="app-name">iPhone &amp; iPad</div>
+				</li>
+				<li class="app">
+					<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8b9cff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M11 18.5h2"></path></svg>
+					<div><div class="app-name">Android</div><div class="app-note">Phones and tablets</div></div>
+				</li>
+				<li class="app">
+					<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8b9cff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="8.5" rx="2.5"></rect><path d="M8 20h8"></path></svg>
+					<div class="app-name">Apple TV</div>
 				</li>
 				<li class="app">
 					<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8b9cff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"></rect><path d="M10.5 8.5v5l4-2.5z"></path><path d="M8 21h8"></path></svg>
 					<div><div class="app-name">Android TV &amp; Google TV</div><div class="app-note">Also on Fire TV</div></div>
 				</li>
 				<li class="app">
-					<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8b9cff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M2 9h20"></path><path d="M5.5 6.5h.01M8 6.5h.01"></path></svg>
-					<div class="app-name">Web</div>
-				</li>
-				<li class="app">
 					<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8b9cff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="1.5"></rect><path d="M7 21l2-4M17 21l-2-4"></path></svg>
 					<div class="app-name">Samsung Smart TV</div>
+				</li>
+				<li class="app">
+					<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8b9cff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="1.5"></rect><path d="M12 17v3M8 21h8"></path></svg>
+					<div class="app-name">LG Smart TV</div>
 				</li>
 			</ul>
 
 			<h3 class="group soon-title">Coming soon</h3>
 			<ul class="grid">
 				<li class="app soon">
-					<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9da3af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M11 18.5h2"></path></svg>
-					<div><div class="app-name">Android</div><div class="app-note">Phones and tablets</div></div>
-				</li>
-				<li class="app soon">
-					<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9da3af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="1.5"></rect><path d="M12 17v3M8 21h8"></path></svg>
-					<div class="app-name">LG Smart TV</div>
-				</li>
-				<li class="app soon">
-					<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9da3af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="8.5" rx="2.5"></rect><path d="M8 20h8"></path></svg>
-					<div class="app-name">Apple TV</div>
+					<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9da3af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="8.5" rx="2.5"></rect><path d="M7 12h.01M11 12h6"></path></svg>
+					<div class="app-name">Roku</div>
 				</li>
 				<li class="app soon">
 					<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9da3af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5A2.5 2.5 0 0 1 5.5 7h13A2.5 2.5 0 0 1 21 9.5v5a2.5 2.5 0 0 1-2.5 2.5h-3.2l-2-2.4h-2.6l-2 2.4H5.5A2.5 2.5 0 0 1 3 14.5z"></path></svg>
@@ -144,22 +150,22 @@ const dockerRun = `docker run -d --name kivo \\
 			<div class="server">
 				<div class="server-text">
 					<h2 id="server-title">Server</h2>
-					<p class="lede-left">Install the server on the computer or NAS that has your media files.</p>
+					<p class="lede-left">Run Docker on Linux or <a href="/docs/getting-started/#windows">install Kivo on Windows</a>.</p>
 					<ul class="platforms">
 						<li class="platform on">
 							<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8b9cff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5l-9-5-9 5v9l9 5 9-5z"></path><path d="M3 7.5l9 5 9-5M12 12.5v9"></path></svg>
 							<div class="p-name">Docker</div>
 							<div class="p-state ok">Available</div>
 						</li>
-						<li class="platform">
-							<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9da3af" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2"></rect><path d="M7 10l3 2.2L7 14.4M12.5 15H17"></path></svg>
-							<div class="p-name">Linux</div>
-							<div class="p-state">Coming soon</div>
+						<li class="platform on">
+							<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8b9cff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6a1 1 0 0 1 1-1h13a1 1 0 0 1 1 1v10h-15z"></path><path d="M2 19h20"></path></svg>
+							<div class="p-name">Windows</div>
+							<div class="p-state ok">Available</div>
 						</li>
 						<li class="platform">
-							<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9da3af" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6a1 1 0 0 1 1-1h13a1 1 0 0 1 1 1v10h-15z"></path><path d="M2 19h20"></path></svg>
-							<div class="p-name">Windows</div>
-							<div class="p-state">Coming soon</div>
+							<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9da3af" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2"></rect><path d="M7 10l3 2.2L7 14.4M12.5 15H17"></path></svg>
+							<div class="p-name">Native Linux</div>
+							<div class="p-state">Planned</div>
 						</li>
 					</ul>
 				</div>
@@ -173,7 +179,7 @@ const dockerRun = `docker run -d --name kivo \\
 							<pre><span class="cmd">docker</span>{dockerRun.slice('docker'.length)}</pre>
 						</div>
 					</div>
-					<p class="then">Then open <code>http://your-server:8484</code> in a browser to finish setup. <a href="/docs/getting-started/">Install guide</a></p>
+					<p class="then">Replace the example paths, then open <code>http://your-server:8484</code> in a browser to finish setup. <a href="/docs/getting-started/">Install guide</a></p>
 				</div>
 			</div>
 		</section>
@@ -518,12 +524,14 @@ const dockerRun = `docker run -d --name kivo \\
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
 		gap: 12px;
 	}
 	.app {
-		padding: 28px 18px 22px;
+		flex: 0 0 calc(25% - 9px);
+		padding: 24px 10px;
 		border-radius: 16px;
 		background: var(--card);
 		display: flex;
@@ -669,6 +677,8 @@ const dockerRun = `docker run -d --name kivo \\
 		font-family: var(--mono);
 		color: var(--text);
 	}
+	.lede a,
+	.lede-left a,
 	.then a {
 		color: var(--accent);
 	}
@@ -721,6 +731,9 @@ const dockerRun = `docker run -d --name kivo \\
 		}
 		.poster {
 			border-radius: 2px;
+		}
+		.app {
+			flex-basis: calc(50% - 6px);
 		}
 		.apps {
 			padding-top: 88px;

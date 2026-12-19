@@ -1,4 +1,5 @@
 ---
+import { links } from '../../../site.config.mjs';
 import Base from '../../layouts/Base.astro';
 import { getPosts, formatDate } from '../../lib/blog';
 
@@ -13,7 +14,7 @@ const posts = await getPosts();
 		</div>
 		{
 			posts.length === 0 ? (
-				<p class="empty">No posts yet.</p>
+				<p class="empty">For the latest changes, read the <a href={links.download}>release notes on GitHub</a>.</p>
 			) : (
 				<ul class="posts">
 					{posts.map((post) => (
